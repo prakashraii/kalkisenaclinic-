@@ -19,7 +19,7 @@ export default function WhatWeDoSection() {
           </p>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-4 sm:mt-12 sm:grid-cols-2 sm:gap-6 xl:mt-[61px] xl:grid-cols-4 xl:gap-8">
+        <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-12 sm:gap-6 xl:mt-[61px] xl:grid-cols-4 xl:gap-8">
           {whatWeDoServices.map((service) => (
             <WhatWeDoCard key={service.id} service={service} />
           ))}

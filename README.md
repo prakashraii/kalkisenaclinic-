@@ -29,8 +29,41 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
+## Deploy on Vercel (GitHub Actions CI/CD)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+This project deploys via GitHub Actions (not Vercel’s built-in Git integration).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Trigger | Workflow | Result |
+| --- | --- | --- |
+| Push / PR | `ci.yml` | Lint + build |
+| Pull request into `main` | `vercel-preview.yml` | Preview deployment |
+| Push to `main` | `vercel-production.yml` | Production deployment |
+
+### One-time setup
+
+1. Install the [Vercel CLI](https://vercel.com/docs/cli) and log in:
+
+```bash
+npm i -g vercel
+vercel login
+```
+
+2. Link this repo to a Vercel project (creates `.vercel/project.json`):
+
+```bash
+vercel link
+```
+
+3. Create a Vercel token at [vercel.com/account/tokens](https://vercel.com/account/tokens).
+
+4. In the GitHub repo go to **Settings → Secrets and variables → Actions** and add:
+
+| Secret | Value |
+| --- | --- |
+| `VERCEL_TOKEN` | Token from step 3 |
+| `VERCEL_ORG_ID` | `orgId` from `.vercel/project.json` |
+| `VERCEL_PROJECT_ID` | `projectId` from `.vercel/project.json` |
+
+5. Push to `main` to deploy production, or open a PR for a preview URL.
+
+`vercel.json` sets `git.deploymentEnabled: false` so Vercel won’t also auto-deploy from Git (avoids duplicate builds).

@@ -30,8 +30,16 @@ export default function Navbar({
     };
   }, [menuOpen]);
 
+  useEffect(() => {
+    const onResize = () => {
+      if (window.matchMedia("(min-width: 1024px)").matches) setMenuOpen(false);
+    };
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
+
   const linkClassName = cn(
-    "block rounded-lg px-4 py-2.5 text-base font-normal transition",
+    "block rounded-lg px-3 py-2.5 text-base font-normal transition xl:px-4",
     isDark
       ? "text-white hover:bg-white/10 hover:text-white"
       : "text-black hover:bg-black/[0.04] hover:text-[#002CCC]",
@@ -52,7 +60,7 @@ export default function Navbar({
       height={69}
       className={cn(
         "shrink-0 object-contain",
-        size === "mobile" ? "h-12 w-12" : "h-[69px] w-[66px]",
+        size === "mobile" ? "h-11 w-11" : "h-[69px] w-[66px]",
       )}
       priority
     />
@@ -62,88 +70,101 @@ export default function Navbar({
     <>
       <div
         className={cn(
-          "fixed inset-0 z-40 bg-black/40 backdrop-blur-sm transition-opacity duration-300 md:hidden",
+          "fixed inset-0 z-40 bg-black/40 backdrop-blur-sm transition-opacity duration-300 lg:hidden",
           menuOpen ? "opacity-100" : "pointer-events-none opacity-0",
         )}
         onClick={() => setMenuOpen(false)}
         aria-hidden={!menuOpen}
       />
 
-      <div className="relative left-1/2 w-screen max-w-none -translate-x-1/2 px-4 md:static md:w-fit md:translate-x-0 md:px-0">
-        <nav
-          className={cn(
-            "relative flex w-full items-center justify-between rounded-2xl backdrop-blur-[35px]",
-            "px-4 py-3 md:px-5 md:py-2.5 md:gap-[72px]",
-            isDark ? "bg-white/10" : "bg-white",
-          )}
+      <nav
+        className={cn(
+          "relative z-30 flex w-full max-w-full items-center justify-between gap-3 overflow-hidden rounded-2xl backdrop-blur-[35px]",
+          "px-3 py-2.5 sm:px-4",
+          "lg:gap-8 lg:px-5 lg:py-2.5 xl:gap-[72px]",
+          isDark ? "bg-white/10" : "bg-white",
+        )}
+      >
+        <a
+          href={logoHref}
+          aria-label="Kalkisena Clinic home"
+          className="relative z-10 shrink-0"
         >
-          <a
-            href={logoHref}
-            aria-label="Kalkisena Clinic home"
-            className="relative z-10 shrink-0"
+          <span className="lg:hidden">{logo("mobile")}</span>
+          <span className="hidden lg:block">{logo("desktop")}</span>
+        </a>
+
+        <ul className="hidden min-w-0 flex-1 items-center justify-center lg:flex lg:gap-0.5 xl:gap-[3px]">
+          {primaryNavItems.map((item) => (
+            <li key={item.id} className="shrink-0">
+              <a href={item.href} className={linkClassName}>
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <div className="relative z-10 flex shrink-0 items-center gap-2">
+          <Button
+            variant={isDark ? "ghost" : "secondary"}
+            className={cn(
+              "hidden h-[51px] px-5 text-base font-medium lg:inline-flex xl:px-6",
+              isDark && "text-white hover:bg-white/10 hover:text-white",
+            )}
           >
-            <span className="md:hidden">{logo("mobile")}</span>
-            <span className="hidden md:block">{logo("desktop")}</span>
+            Login
+          </Button>
+          <a
+            href={donateNavHref}
+            className={buttonVariants({
+              variant: "outline",
+              className: cn(
+                "hidden h-[51px] px-5 text-base font-medium lg:inline-flex xl:px-6",
+                isDark
+                  ? "border-white text-white hover:bg-white/10 hover:text-white"
+                  : "border-black",
+              ),
+            })}
+          >
+            Donate Now
           </a>
 
-          <ul className="hidden items-center gap-[3px] md:flex">
-            {primaryNavItems.map((item) => (
-              <li key={item.id}>
-                <a href={item.href} className={linkClassName}>
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-
-          <div className="relative z-10 flex shrink-0 items-center gap-2 md:gap-3">
-            <Button
-              variant={isDark ? "ghost" : "secondary"}
-              className={cn(
-                "hidden h-[51px] px-6 text-base font-medium md:inline-flex",
-                isDark && "text-white hover:bg-white/10 hover:text-white",
-              )}
-            >
-              Login
-            </Button>
-            <a
-              href={donateNavHref}
-              className={buttonVariants({
-                variant: "outline",
-                className: cn(
-                  "hidden h-[51px] px-6 text-base font-medium md:inline-flex",
-                  isDark
-                    ? "border-white text-white hover:bg-white/10 hover:text-white"
-                    : "border-black",
-                ),
-              })}
-            >
-              Donate Now
-            </a>
-            <button
-              type="button"
-              id="openMenu"
-              className={cn(
-                "flex size-10 items-center justify-center rounded-lg transition md:hidden",
-                isDark
-                  ? "text-white hover:bg-white/10"
-                  : "text-black hover:bg-black/[0.04]",
-              )}
-              aria-label="Open menu"
-              aria-expanded={menuOpen}
-              aria-controls="menu"
-              onClick={() => setMenuOpen(true)}
-            >
-              <AppIcon icon="mdi:menu" width={24} height={24} aria-hidden />
-            </button>
-          </div>
-        </nav>
-      </div>
+          {/* Mobile / tablet: compact donate + menu */}
+          <a
+            href={donateNavHref}
+            className={buttonVariants({
+              variant: "default",
+              className: cn(
+                "inline-flex h-10 items-center px-3 text-sm font-medium lg:hidden",
+                "bg-[#002CCC] text-white hover:bg-[#0024b3]",
+              ),
+            })}
+          >
+            Donate
+          </a>
+          <button
+            type="button"
+            id="openMenu"
+            className={cn(
+              "flex size-10 items-center justify-center rounded-lg transition lg:hidden",
+              isDark
+                ? "text-white hover:bg-white/10"
+                : "text-black hover:bg-black/[0.04]",
+            )}
+            aria-label="Open menu"
+            aria-expanded={menuOpen}
+            aria-controls="menu"
+            onClick={() => setMenuOpen(true)}
+          >
+            <AppIcon icon="mdi:menu" width={24} height={24} aria-hidden />
+          </button>
+        </div>
+      </nav>
 
       <aside
         id="menu"
         className={cn(
-          "fixed inset-y-0 left-0 z-50 flex w-full max-w-[320px] flex-col rounded-r-2xl shadow-xl transition-transform duration-300 ease-out md:hidden",
+          "fixed inset-y-0 left-0 z-50 flex w-full max-w-[320px] flex-col rounded-r-2xl shadow-xl transition-transform duration-300 ease-out lg:hidden",
           "backdrop-blur-[35px]",
           isDark ? "bg-[#00176A]/98" : "bg-white",
           menuOpen ? "translate-x-0" : "pointer-events-none -translate-x-full",

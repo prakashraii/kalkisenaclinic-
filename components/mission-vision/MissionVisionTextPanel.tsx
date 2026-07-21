@@ -16,9 +16,13 @@ export default function MissionVisionTextPanel({
 
   return (
     <div className={`flex w-full flex-col ${MISSION_VISION_PANEL_MIN_HEIGHT}`}>
-      <h3 className={`font-heading text-[36px] leading-none ${headingClass}`}>{title}</h3>
+      <h3
+        className={`font-heading hidden text-[36px] leading-none lg:block ${headingClass}`}
+      >
+        {title}
+      </h3>
 
-      <div className="mt-6 w-full space-y-4">
+      <div className="mt-0 w-full space-y-4 lg:mt-6">
         {intro.map((paragraph, index) => (
           <p
             key={`intro-${index}`}

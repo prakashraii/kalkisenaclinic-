@@ -4,7 +4,7 @@ import Image from "next/image";
 export default function WhatWeDoDecor() {
   return (
     <div
-      className="pointer-events-none absolute inset-0 z-0 h-[420px] -translate-y-6 overflow-hidden sm:h-[520px] sm:-translate-y-12 lg:h-auto lg:min-h-0 lg:-translate-y-20"
+      className="pointer-events-none absolute inset-0 z-0 hidden h-[420px] -translate-y-6 overflow-hidden sm:block sm:h-[520px] sm:-translate-y-12 lg:h-auto lg:min-h-0 lg:-translate-y-20"
       aria-hidden
     >
       <Image

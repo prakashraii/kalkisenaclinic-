@@ -31,10 +31,10 @@ export default function MissionVisionSection() {
           Our Mission & Visions
         </h2>
 
-        <div className="mt-6 flex flex-col gap-4 lg:mt-12 lg:flex-row lg:gap-16">
+        <div className="mt-5 flex flex-col gap-5 lg:mt-12 lg:flex-row lg:gap-16">
           <MissionTabs activeTab={activeTab} onChange={setActiveTab} />
 
-          <div className={`min-w-0 flex-1 ${MISSION_VISION_PANEL_MIN_HEIGHT}`}>
+          <div className={`min-w-0 flex-1 pt-1 lg:pt-0 ${MISSION_VISION_PANEL_MIN_HEIGHT}`}>
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeTab}

@@ -35,18 +35,19 @@ function figmaPos(value: number, axis: "x" | "y") {
 export default function ImpactStatsBar() {
   return (
     <div className="relative w-full overflow-hidden">
-      <Image
-        src="/images/Rectangle 823.png"
-        alt=""
-        width={BANNER_W}
-        height={BANNER_H}
-        className="absolute inset-0 h-full w-full object-cover object-center sm:relative sm:block sm:h-auto sm:w-full"
-        aria-hidden
-        priority
-      />
+      {/* ponytail: bg always fills content box — never lock height to image aspect */}
+      <div className="absolute inset-0" aria-hidden>
+        <Image
+          src="/images/Rectangle 823.png"
+          alt=""
+          fill
+          className="object-cover object-center"
+          sizes="100vw"
+          priority
+        />
+      </div>
 
-      <div className="pointer-events-none absolute inset-0 overflow-visible max-sm:hidden" aria-hidden>
-        {/* Figma: geo-green-leaf — bottom-left watermark */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden max-sm:hidden" aria-hidden>
         <div
           className="absolute opacity-20 sm:opacity-30"
           style={{
@@ -56,7 +57,6 @@ export default function ImpactStatsBar() {
           }}
         >
           <div
-            className="max-sm:origin-bottom-left max-sm:scale-75"
             style={{
               transform: `rotate(${LEAF.rotate}deg)`,
               transformOrigin: "center center",
@@ -72,7 +72,6 @@ export default function ImpactStatsBar() {
           </div>
         </div>
 
-        {/* Figma: material-symbols:add — right watermark */}
         <div
           className="absolute hidden sm:block"
           style={{
@@ -95,9 +94,9 @@ export default function ImpactStatsBar() {
         </div>
       </div>
 
-      {/* Stats content — mobile: relative flow + 2-col grid; desktop: absolute overlay */}
-      <div className="relative z-10 px-[5%] py-8 sm:absolute sm:inset-0 sm:flex sm:items-center sm:py-10 lg:py-12">
-        <div className="mx-auto grid w-full max-w-[1440px] grid-cols-2 gap-x-4 gap-y-6 sm:gap-8 xl:grid-cols-4 xl:gap-10">
+      {/* In-flow stats — drives banner height on every breakpoint */}
+      <div className="relative z-10 px-[5%] py-12 sm:py-14 lg:py-16">
+        <div className="mx-auto grid w-full max-w-[1440px] grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-8 sm:gap-y-10 xl:grid-cols-4 xl:gap-10">
           {impactStats.map((stat) => (
             <div key={stat.label} className="text-center text-white">
               <p className="font-heading text-[36px] leading-none sm:text-[50px] lg:text-[62px]">

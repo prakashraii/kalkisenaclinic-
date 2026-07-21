@@ -43,22 +43,23 @@ export default function CardSection() {
   return (
     <>
       <section className="bg-white py-6 sm:py-8">
-        <PageContainer className="flex flex-col gap-6 sm:gap-8 md:flex-row md:items-stretch">
+        <PageContainer className="flex flex-col gap-6 sm:gap-8 lg:flex-row lg:items-stretch">
           {cards.map((card) => (
             <article
               key={card.title}
-              className="relative aspect-392/405 w-full min-w-0 overflow-hidden rounded-2xl md:max-w-[392px] md:flex-1"
+              className="relative flex w-full min-w-0 flex-col overflow-hidden rounded-2xl lg:max-w-[392px] lg:flex-1"
             >
               <Image
                 src={card.image}
                 alt=""
                 fill
                 className="object-cover"
-                sizes="(max-width: 768px) 100vw, (max-width: 1440px) 33vw, 392px"
+                sizes="(max-width: 1024px) 100vw, (max-width: 1440px) 33vw, 392px"
               />
               <div className="absolute inset-0" style={{ background: card.gradient }} />
-              <div className="relative flex h-full flex-col px-5 pb-5 pt-6 text-white sm:px-6 sm:pb-6 sm:pt-8">
-                <h3 className="font-heading text-[36px] leading-none sm:text-[42px] md:text-[50px]">
+              {/* ponytail: no fixed aspect — height follows content so Learn More never clips */}
+              <div className="relative flex min-h-[300px] flex-1 flex-col px-5 pb-5 pt-6 text-white sm:min-h-[340px] sm:px-6 sm:pb-6 sm:pt-8 lg:min-h-[405px]">
+                <h3 className="font-heading text-[36px] leading-none sm:text-[42px] lg:text-[50px]">
                   {card.title}
                 </h3>
                 <p className="mt-2 max-w-none text-base leading-normal sm:mt-[9px] sm:max-w-[304px]">
@@ -68,7 +69,7 @@ export default function CardSection() {
                   type="button"
                   variant="outline"
                   onClick={() => setPopupOpen(true)}
-                  className="mt-auto ml-auto h-[51px] border-white bg-white/20 px-6 text-base font-medium text-white backdrop-blur-[57px] hover:bg-white/30 hover:text-white"
+                  className="mt-6 ml-auto h-[51px] shrink-0 border-white bg-white/20 px-6 text-base font-medium text-white backdrop-blur-[57px] hover:bg-white/30 hover:text-white sm:mt-auto"
                 >
                   Learn More
                 </Button>

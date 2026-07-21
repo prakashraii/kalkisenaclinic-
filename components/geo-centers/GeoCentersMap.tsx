@@ -12,11 +12,15 @@ export default function GeoCentersMap() {
         sizes="(max-width: 1024px) 100vw, 60vw"
       />
 
-      {geoMapMarkers.map((marker) => (
+      {geoMapMarkers.map((marker, i) => (
         <span
           key={marker.id}
-          className="absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white"
-          style={{ left: marker.left, top: marker.top }}
+          className="absolute size-2 rounded-full bg-white animate-map-star"
+          style={{
+            left: marker.left,
+            top: marker.top,
+            animationDelay: `${i * 0.55}s`,
+          }}
           aria-hidden
         />
       ))}
