@@ -44,7 +44,7 @@ export default function MeetOurTeamSection({ id }: MeetOurTeamSectionProps) {
           </Link>
         </div>
 
-        <div className="mt-6 grid grid-cols-2 place-items-center gap-4 sm:mt-12 sm:gap-6 md:gap-8 xl:flex xl:flex-wrap xl:items-start xl:justify-between">
+        <div className="mt-6 grid grid-cols-2 justify-items-center gap-3 sm:mt-8 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5 lg:gap-3">
           {meetOurTeamMembers.map((member) => {
             const isSelected = selectedMemberId === member.id;
 
@@ -55,15 +55,15 @@ export default function MeetOurTeamSection({ id }: MeetOurTeamSectionProps) {
                 aria-pressed={isSelected}
                 aria-label={member.imageAlt}
                 onClick={() => setSelectedMemberId(isSelected ? null : member.id)}
-                className="w-full max-w-[160px] cursor-pointer border-0 bg-transparent p-0 sm:max-w-[200px] md:max-w-[240px] xl:w-[292px] xl:max-w-[292px] xl:shrink-0"
+                className="w-full max-w-[170px] cursor-pointer border-0 bg-transparent p-0 max-sm:[&:last-child:nth-child(odd)]:col-span-2 sm:max-w-[200px] lg:max-w-[220px]"
               >
                 <Image
                   src={isSelected ? member.imageClicked : member.imageNotClicked}
                   alt={member.imageAlt}
-                  width={292}
-                  height={379}
+                  width={member.imageWidth}
+                  height={member.imageHeight}
                   className="h-auto w-full"
-                  sizes="(max-width: 640px) 45vw, (max-width: 1280px) 30vw, 292px"
+                  sizes="(max-width: 640px) 45vw, (max-width: 1024px) 30vw, 220px"
                 />
               </button>
             );
