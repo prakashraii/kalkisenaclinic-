@@ -7,7 +7,7 @@ export type LodgingPartner = {
 };
 
 export const lodgingPartnersIntro =
-  "Everyday, people throughout America struggle with choosing between paying for food and a place to live or going to the doctor and getting their needed medications. Everyday, people throughout America going to the doctor and getting their needed medications.";
+  "Partners standing with Kalki Sena Clinic to expand free OPD and Morning Walk with Doctors across Nepal.";
 
 export const lodgingPartners: LodgingPartner[] = [
   {

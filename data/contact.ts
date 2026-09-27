@@ -3,7 +3,7 @@ import { footerContactItems } from "@/data/footer";
 export const contactHeading = "Let's talk about your future success!";
 
 export const contactSubtext =
-  "Everyday, people throughout America struggle with choosing between paying for food and a place to live or going to the doctor and getting their needed medications. Reach out to Kalkisena Clinic and let us help you access the care and support you need.";
+  "Sign up at a nearby center or your college, or write to us about free OPD and Morning Walk with Doctors.";
 
 const phoneItem = footerContactItems.find((item) => item.id === "phone")!;
 const emailItem = footerContactItems.find((item) => item.id === "email")!;

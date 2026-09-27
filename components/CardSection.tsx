@@ -17,21 +17,21 @@ const cards: Card[] = [
   {
     title: "Get Care",
     description:
-      "Everyday, people throughout America struggle with choosing between paying for food and a place to live or going to the doctor and getting their needed medications.",
+      "Sign up at a nearby center or your college, or download the app for free care for life.",
     image: "/images/card-get-care.png",
     gradient: "linear-gradient(137deg, #002CCC 8%, rgba(0, 22, 102, 0.36) 98%)",
   },
   {
     title: "Get Involved",
     description:
-      "Everyday, people throughout America struggle with choosing between paying for food and a place to live or going to the doctor and getting their needed medications.",
+      "Share our initiative with your neighbors. Volunteer to bring more people into Morning Walk with Doctors and help stop a post-antibiotic era, a pandemic 100 times more dangerous than COVID.",
     image: "/images/card-get-involved.png",
     gradient: "linear-gradient(136deg, #00C918 0%, rgba(0, 99, 12, 0.32) 88%)",
   },
   {
     title: "Donate Now",
     description:
-      "Everyday, people throughout America struggle with choosing between paying for food and a place to live or going to the doctor and getting their needed medications.",
+      "Millions cannot pay the one-time fee. We use 100% of donations to cover Rs. 1,250 for people in rural Nepal.",
     image: "/images/card-donate.png",
     gradient: "linear-gradient(131deg, #F57A38 0%, rgba(143, 71, 33, 0) 100%)",
   },

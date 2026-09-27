@@ -1,5 +1,5 @@
 export const footerBrandBlurb =
-  "Everyday, people throughout America struggle with choosing between paying for food and a place to live or going to the doctor and getting their needed medications.";
+  "Free OPD for 3 crore Nepalis, funded by Kalki Sena Drive profits and our book-and-T-shirt membership.";
 
 export const footerLogo = "/images/logo-72e77c.png";
 

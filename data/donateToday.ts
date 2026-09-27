@@ -1,8 +1,8 @@
 export const donateTodayHeading = "Donate to Kalki Clinic Today!";
 
 export const donateTodayDescriptionLines = [
-  "Please take a moment to join our movement in saving lives and building healthier communities;",
-  "support the NAFC, our members and our patients by making a tax-deductible donation today!",
+  "Millions in Nepal cannot afford the one-time membership.",
+  "We use 100% of donations to cover Rs. 1,250 for people in rural areas.",
 ] as const;
 
 export const donateTodayCtaLabel = "Donate Now";

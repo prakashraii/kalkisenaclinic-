@@ -35,8 +35,8 @@ export const geoCountriesRight: GeoCountry[] = [
 export const geoCountries: GeoCountry[] = [...geoCountriesLeft, ...geoCountriesRight];
 
 export const impactStats: ImpactStat[] = [
-  { value: "1400+", label: "Free Clinics" },
-  { value: "1.2 M", label: "Patients Served Annually" },
-  { value: "5 M", label: "Patients Visits Annualy" },
-  { value: "243K+", label: "Members" },
+  { value: "3 Cr", label: "Nepalis offered free OPD" },
+  { value: "100%", label: "Drive profits fund doctor salaries" },
+  { value: "Every", label: "Madhesh Pradesh minister pledged full support" },
+  { value: "1,250", label: "Rupees we cover for rural members" },
 ];

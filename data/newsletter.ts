@@ -1,7 +1,7 @@
 export const newsletterHeading = "Subcribe for Newsletter";
 
 export const newsletterSubtext =
-  "Connect with us today and take the first step toward your academic journey in Nepal!";
+  "Get updates on free OPD clinics and Morning Walk with Doctors across Nepal.";
 
 export const newsletterInputLabel = "Email";
 

@@ -14,7 +14,7 @@ import OurPeakSection from "@/components/PerksBenefitsSection";
 export const metadata: Metadata = {
   title: "About Us | Kalkisena Clinic",
   description:
-    "Learn about the Kalkiism Research Center, our mission, vision, and the team behind Kalkisena Clinic.",
+    "Free OPD for 3 crore Nepalis through Kalki Sena Clinic, the Kalki Sena Drive app, and our membership program.",
 };
 
 export default function AboutPage() {

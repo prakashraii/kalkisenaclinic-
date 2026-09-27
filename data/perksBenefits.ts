@@ -1,16 +1,16 @@
 export const perksBenefitsHeadingLines = [
-  "Become a member of Kalki Care",
-  "Clinic to qualify:",
+  "Get Involved",
+  "with Kalki Sena",
 ] as const;
 
-export const perksBenefitsSubheading = "Our Perks & Benefits";
+export const perksBenefitsSubheading = "How to take part";
 
 export const perksBenefits: string[] = [
-  "Buy our book.",
-  "Like the Kalki Sena Times Facebook page.",
-  "Visit a nearby Kalki Care Clinic after two months.",
-  "Show your book purchase receipt.",
-  "Pay Rs. 365 per year (Rs. 1 per day) for unlimited OPD treatment.",
+  "Download the Kalki Sena Drive app.",
+  "Buy the book and T-shirt to get free treatment, or to offer it to someone who cannot pay.",
+  "Sign up at a nearby center or at your college.",
+  "Share our initiative with your neighbors.",
+  "Volunteer to bring more people into Morning Walk with Doctors and help stop a post-antibiotic era, a pandemic 100 times more dangerous than COVID.",
 ];
 
 export const perksBenefitsCtaLabel = "Know More";

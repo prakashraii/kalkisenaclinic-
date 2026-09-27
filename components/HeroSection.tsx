@@ -58,7 +58,7 @@ export default function HeroSection({
           </p>
 
           <h1 className="font-heading mt-3 max-w-[838px] text-[36px] leading-[1.15] sm:mt-[14px] sm:text-[48px] lg:text-[62px]">
-            Kalkisena Clinic for free checkup
+            Kalki Sena Clinic for a free checkup
           </h1>
 
           <p className="mt-5 text-base font-medium sm:mt-[29px] sm:text-lg">
@@ -68,7 +68,7 @@ export default function HeroSection({
           <div className="mt-4 flex w-full max-w-[910px] flex-col gap-2 rounded-[14px] bg-white p-2 sm:mt-[18px] sm:h-[63px] sm:flex-row sm:items-center sm:gap-0 sm:p-0 sm:pl-6 sm:pr-1.5">
             <input
               type="text"
-              placeholder="City and State or Zip Code"
+              placeholder="City or district"
               className="min-h-11 min-w-0 flex-1 rounded-lg bg-transparent px-3 text-base text-black outline-none placeholder:text-black/40 sm:min-h-0 sm:rounded-none sm:px-0"
             />
 
@@ -95,8 +95,8 @@ export default function HeroSection({
           </div>
 
           <p className="mt-6 max-w-[947px] text-sm leading-normal sm:mt-9 sm:text-base">
-            Everyday, people throughout America struggle with choosing between paying for food
-            and a place to live or going to the doctor and getting their needed medications.
+            Free OPD for members and Kalki Sena Drive users. See a doctor before you take
+            antibiotics.
           </p>
         </div>
       </PageContainer>

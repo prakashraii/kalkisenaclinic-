@@ -1,12 +1,12 @@
 export const whyDonateHeading = "Why Donate?";
 
 export const whyDonateReasons: string[] = [
-  "Your support helps provide free healthcare, education, and legal aid.",
-  "We rely on donations from pharmaceutical companies, international sources (including the USA), and public supporters.",
+  "Millions of Nepalis cannot afford the one-time membership. Find them, or donate to us.",
+  "We use 100% of donations to cover Rs. 1,250 for people in rural areas.",
 ];
 
 export const whyDonateDownloadIntro =
-  "Download the app now. Select your app store...";
+  "Kalki Sena Drive is South Asia’s first uncluttered super app: multi-service, easy, secure, with 24/7 support that saves time.";
 
 export const whyDonateQrLabels = {
   separator: "Or,",

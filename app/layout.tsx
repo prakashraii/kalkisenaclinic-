@@ -10,7 +10,8 @@ const poppins = Poppins({
 
 export const metadata: Metadata = {
   title: "Kalkisena Clinic",
-  description: "Kalkisena Clinic Homepage",
+  description:
+    "Free OPD for 3 crore Nepalis through Kalki Sena Clinic, the Drive app, and our book-and-T-shirt membership.",
 };
 
 export default function RootLayout({

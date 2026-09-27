@@ -23,13 +23,13 @@ export const tabs: { id: TabId; label: string }[] = [
   { id: "our-vision", label: "Our Vision" },
 ];
 
-export const staticQuote = "Building a Healthy Nepal, One Person at a Time.";
+export const staticQuote = "See a doctor first. Protect antibiotics for the next generation.";
 
 export const MISSION_VISION_PANEL_MIN_HEIGHT = "min-h-[10px]";
 
 export const whoWeAreParagraphs = [
-  "Everyday, people throughout America struggle with choosing between paying for food and a place to live or going to the doctor and getting their needed medications. Everyday, people throughout America going to the doctor and getting their needed medications.",
-  "Everyday, people throughout America struggle with choosing between paying for food and a place to live or going to the doctor and getting their needed medications.",
+  "Kalki Sena Clinic offers free OPD consultations to 3 crore Nepalis through the Kalki Sena Drive app and our book-and-T-shirt membership.",
+  "Clinics receive 100% of Drive profits to pay doctors, so consultations stay free and antibiotics are used only with a prescription.",
 ];
 
 export const teamMembers: TeamMember[] = [
@@ -60,32 +60,33 @@ export const teamMembers: TeamMember[] = [
 export const missionPanel: TextPanelContent = {
   title: "Our Mission",
   intro: [
-    "Everyday, people throughout America struggle with choosing between paying for food and a place to live or going to the doctor and getting their needed medications. Everyday, people throughout America going to the doctor and getting their needed medications.",
+    "Make the doctor the first point of contact—not the pharmacy—for people who think they need antibiotics.",
+    "By making OPD consultation accessible, Kalki Sena Drive aims to remove one major reason people buy antibiotics directly from pharmacies: the cost and inconvenience of seeing a doctor first.",
+    "WHO identifies inappropriate use and overuse of antibiotics as major drivers of antimicrobial resistance and emphasizes appropriate diagnosis, antibiotic selection, dose, and treatment duration.",
   ],
   bullets: [
-    "Everyday, people throughout America struggle with choosing between paying for food.",
-    "Everyday, people throughout America struggle with choosing.",
-    "Everyday, people throughout America.",
-    "Everyday, people throughout America struggle with choosing.",
+    "Ride with Kalki Sena Drive.",
+    "Get access to doctors.",
+    "Use antibiotics only when medically appropriate.",
   ],
-  quote: staticQuote,
+  quote: "Help protect antibiotics for the next generation.",
   theme: "light",
 };
 
 export const visionPanel: TextPanelContent = {
   title: "Our Vision",
   intro: [
-    "Everyday, people throughout America struggle with choosing between paying for food and a place to live or going to the doctor and getting their needed medications. Everyday, people throughout America going to the doctor and getting their needed medications.",
+    "A Nepal where 3 crore people can access doctors without worrying about consultation fees, where doctors are sustainably supported, and where responsible antibiotic use helps protect future generations from antimicrobial resistance and a post-antibiotic era.",
   ],
   bullets: [
-    "We pursue sustainable funding to ensure every person can receive care without choosing between health and basic needs.",
-    "We provide clinic support that strengthens local centers and expands access to free checkups and treatment.",
-    "We advance health equity so underserved communities receive the same quality of care as everyone else.",
-    "We invest in education and training to build skilled healthcare workers across Nepal.",
-    "We deliver disaster relief that brings medical aid quickly when communities need it most.",
-    "We support charitable pharmacies that help patients afford the medications they depend on.",
-    "We uphold quality standards that keep every clinic safe, effective, and accountable.",
-    "We champion healthcare advocacy that protects patient rights and expands access to essential services.",
+    "Free OPD at participating Kalki Sena Clinics.",
+    "A doctor consult before any antibiotic, instead of self-medication.",
+    "The correct medicine, dose, and duration when antibiotics are needed.",
+    "Clear guidance to finish the prescribed course.",
+    "Referral for tests, specialists, or hospitals when further care is needed.",
+    "A digital OPD record through the Kalki Sena system, where available.",
+    "AMR education for patients and families.",
+    "A growing network of participating doctors and clinics.",
   ],
   quote: staticQuote,
   theme: "light",

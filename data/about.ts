@@ -2,9 +2,8 @@ import { staticQuote, missionPanel, visionPanel } from "@/data/missionVision";
 import { whatWeDoServices } from "@/data/whatWeDo";
 
 export const aboutIntroParagraphLines = [
-  "The Kalkiism Research Center (KRC) is an economic and social research institution founded by 15 top economists from",
-  "all government colleges in Kathmandu, including the Central Department of Economics, TU. Our mission is to drive a new economic revolution that ",
-  "guarantees free healthcare, education, and legal services for all Nepalis.",
+  "Kalki Sena Clinic offers free OPD consultations to 3 crore Nepalis through the Kalki Sena Drive app and our book-and-T-shirt membership.",
+  "Clinics receive 100% of Drive profits to pay doctors, so consultations stay free and antibiotics are used only with a prescription.",
 ];
 
 export const aboutIntroCtaLabel = "Get in touch";
@@ -56,7 +55,7 @@ export type AboutMeetUsProfile = {
 };
 
 export const aboutMeetUsIntro = [
-  "Everyday, people throughout America struggle with choosing between paying for food and a place g their needed medications. Everyday, people throughout America going to the doctor and getting their to live or going to the doctor and gettin needed medications.",
+  "Meet the people building free OPD for Nepal through Kalki Sena Clinic, the Drive app, and Morning Walk with Doctors.",
 ];
 
 export const aboutMeetUsProfiles: AboutMeetUsProfile[] = [
