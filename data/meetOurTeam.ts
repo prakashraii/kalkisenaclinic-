@@ -10,19 +10,19 @@ export type MeetOurTeamMember = {
 export const meetOurTeamMembers: MeetOurTeamMember[] = [
   {
     id: "jay-sah",
-    imageNotClicked: "/images/our-meet/notclicked/01js.png",
-    imageClicked: "/images/our-meet/onclicked/01js.png",
-    imageAlt: "Kalki Jay Sah",
-    imageWidth: 292,
-    imageHeight: 379,
+    imageNotClicked: "/ourmeet/1_unclicked.png",
+    imageClicked: "/ourmeet/1_clicked.png",
+    imageAlt: "Mr Founder 666",
+    imageWidth: 229,
+    imageHeight: 367,
   },
   {
     id: "uma-prasad-chairman",
-    imageNotClicked: "/images/our-meet/notclicked/02druma.png",
-    imageClicked: "/images/our-meet/onclicked/02usp.png",
+    imageNotClicked: "/ourmeet/2_unclicked.png",
+    imageClicked: "/ourmeet/2_clicked.png",
     imageAlt: "Dr Uma Shankar Prasad, Chairman",
-    imageWidth: 292,
-    imageHeight: 379,
+    imageWidth: 229,
+    imageHeight: 367,
   },
   {
     id: "ajay-mishra",
