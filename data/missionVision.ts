@@ -34,26 +34,25 @@ export const whoWeAreParagraphs = [
 
 export const teamMembers: TeamMember[] = [
   {
-    id: "shishir-thapa",
-    name: "Shishir Thapa",
-    role: "Team Member",
-    image: "/images/team-kalki-jay.png",
-    bio: whoWeAreParagraphs[0],
+    id: "ajay-mishra",
+    name: "Dr. Ajay Mishra",
+    role: "Senior Vice Chairman",
+    image: "/images/team-ajay-mishra.png",
+    bio: "Dr. Ajay Mishra guides clinical leadership so families see a doctor before they turn to antibiotics, and so participating clinics can keep consultations free.",
   },
   {
-    id: "uma-prasad",
-    name: "Dr. Uma Shankar Prasad",
-    role: "Chairman",
-    image: "/images/team-uma-prasad.png",
-    bio: whoWeAreParagraphs[0],
+    id: "awadhesh-sah",
+    name: "Dr. Awadhesh Sah",
+    role: "Vice Chairman",
+    image: "/images/team-awadhesh-sah.png",
+    bio: "Dr. Awadhesh Sah helps make a doctor the first stop for people who think they need antibiotics, and keeps that visit within reach.",
   },
   {
-    id: "kalki-jay",
-    name: "Kalki Jay Shah",
-    displayName: "Kalki Jay Shah (Mr. 666)",
-    role: "Founder",
-    image: "/images/team-member-3.png",
-    bio: whoWeAreParagraphs[0],
+    id: "pancha-kumari-manandhar",
+    name: "Dr. Pancha Kumari Manandhar",
+    role: "Vice Chair Main",
+    image: "/images/team-pancha-kumari.png",
+    bio: "Dr. Pancha Kumari Manandhar, Vice Chair Main, supports free outpatient care and clear guidance so antibiotics are used only when a doctor prescribes them.",
   },
 ];
 

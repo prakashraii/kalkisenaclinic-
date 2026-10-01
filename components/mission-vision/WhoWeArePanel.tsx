@@ -74,9 +74,9 @@ export default function WhoWeArePanel() {
             <div className="relative h-[340px] w-full overflow-hidden rounded-xl">
               <Image
                 src={member.image}
-                alt={member.name}
+                alt={`${member.name}, ${member.role ?? "team member"}`}
                 fill
-                className="object-cover"
+                className="object-contain object-bottom"
                 sizes="353px"
               />
             </div>
@@ -87,12 +87,17 @@ export default function WhoWeArePanel() {
           <motion.div
             key={member.id}
             {...nameMotionProps}
-            className="mt-6 flex items-baseline justify-start gap-2 text-left"
+            className="mt-6 text-left"
           >
-            <span className="font-heading text-[26px] italic text-black/70">- by</span>
-            <span className="text-l font-medium leading-snug text-[#002CCC] sm:text-2xl">
-              {member.displayName ?? member.name}
-            </span>
+            <div className="flex items-baseline justify-start gap-2">
+              <span className="font-heading text-[26px] italic text-black/70">- by</span>
+              <span className="text-l font-medium leading-snug text-[#002CCC] sm:text-2xl">
+                {member.displayName ?? member.name}
+              </span>
+            </div>
+            {member.role ? (
+              <p className="mt-1 text-sm font-medium text-black/55">{member.role}</p>
+            ) : null}
           </motion.div>
         </AnimatePresence>
       </div>
