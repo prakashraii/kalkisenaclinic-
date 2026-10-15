@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import AppIcon from "@/components/Icon";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import {
   donateNavHref,
   heroNavHref,
@@ -21,7 +21,24 @@ export default function Navbar({
   logoHref = heroNavHref,
 }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [sessionHref, setSessionHref] = useState("/login");
+  const [sessionLabel, setSessionLabel] = useState("Login");
   const isDark = variant === "dark";
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/auth/me")
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data: { user?: { name: string } } | null) => {
+        if (!active || !data?.user) return;
+        setSessionHref("/account");
+        setSessionLabel("Account");
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
@@ -105,15 +122,18 @@ export default function Navbar({
         </ul>
 
         <div className="relative z-10 flex shrink-0 items-center gap-2">
-          <Button
-            variant={isDark ? "ghost" : "secondary"}
-            className={cn(
-              "hidden h-[51px] px-5 text-base font-medium lg:inline-flex xl:px-6",
-              isDark && "text-white hover:bg-white/10 hover:text-white",
-            )}
+          <a
+            href={sessionHref}
+            className={buttonVariants({
+              variant: isDark ? "ghost" : "secondary",
+              className: cn(
+                "hidden h-[51px] px-5 text-base font-medium lg:inline-flex xl:px-6",
+                isDark && "text-white hover:bg-white/10 hover:text-white",
+              ),
+            })}
           >
-            Login
-          </Button>
+            {sessionLabel}
+          </a>
           <a
             href={donateNavHref}
             className={buttonVariants({
@@ -222,15 +242,19 @@ export default function Navbar({
             isDark ? "border-white/10" : "border-black/10",
           )}
         >
-          <Button
-            variant={isDark ? "ghost" : "secondary"}
-            className={cn(
-              "h-[51px] w-full text-base font-medium",
-              isDark && "text-white hover:bg-white/10 hover:text-white",
-            )}
+          <a
+            href={sessionHref}
+            className={buttonVariants({
+              variant: isDark ? "ghost" : "secondary",
+              className: cn(
+                "h-[51px] w-full text-base font-medium",
+                isDark && "text-white hover:bg-white/10 hover:text-white",
+              ),
+            })}
+            onClick={() => setMenuOpen(false)}
           >
-            Login
-          </Button>
+            {sessionLabel}
+          </a>
           <a
             href={donateNavHref}
             className={buttonVariants({
