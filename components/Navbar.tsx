@@ -16,13 +16,39 @@ export type NavbarProps = {
   logoHref?: string;
 };
 
+function ProfileIconLink({
+  isDark,
+  className,
+  onClick,
+}: {
+  isDark: boolean;
+  className?: string;
+  onClick?: () => void;
+}) {
+  return (
+    <a
+      href="/account"
+      aria-label="Your profile"
+      onClick={onClick}
+      className={cn(
+        "inline-flex size-10 items-center justify-center rounded-full transition lg:size-[51px]",
+        isDark
+          ? "text-white hover:bg-white/10"
+          : "text-[#002CCC] hover:bg-[#002CCC]/10",
+        className,
+      )}
+    >
+      <AppIcon icon="mdi:account-circle" width={28} height={28} aria-hidden />
+    </a>
+  );
+}
+
 export default function Navbar({
   variant = "light",
   logoHref = heroNavHref,
 }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [sessionHref, setSessionHref] = useState("/login");
-  const [sessionLabel, setSessionLabel] = useState("Login");
+  const [signedIn, setSignedIn] = useState(false);
   const isDark = variant === "dark";
 
   useEffect(() => {
@@ -31,8 +57,7 @@ export default function Navbar({
       .then((response) => (response.ok ? response.json() : null))
       .then((data: { user?: { name: string } } | null) => {
         if (!active || !data?.user) return;
-        setSessionHref("/account");
-        setSessionLabel("Account");
+        setSignedIn(true);
       })
       .catch(() => {});
     return () => {
@@ -122,18 +147,22 @@ export default function Navbar({
         </ul>
 
         <div className="relative z-10 flex shrink-0 items-center gap-2">
-          <a
-            href={sessionHref}
-            className={buttonVariants({
-              variant: isDark ? "ghost" : "secondary",
-              className: cn(
-                "hidden h-[51px] px-5 text-base font-medium lg:inline-flex xl:px-6",
-                isDark && "text-white hover:bg-white/10 hover:text-white",
-              ),
-            })}
-          >
-            {sessionLabel}
-          </a>
+          {signedIn ? (
+            <ProfileIconLink isDark={isDark} />
+          ) : (
+            <a
+              href="/login"
+              className={buttonVariants({
+                variant: isDark ? "ghost" : "secondary",
+                className: cn(
+                  "hidden h-[51px] px-5 text-base font-medium lg:inline-flex xl:px-6",
+                  isDark && "text-white hover:bg-white/10 hover:text-white",
+                ),
+              })}
+            >
+              Login
+            </a>
+          )}
           <a
             href={donateNavHref}
             className={buttonVariants({
@@ -242,19 +271,27 @@ export default function Navbar({
             isDark ? "border-white/10" : "border-black/10",
           )}
         >
-          <a
-            href={sessionHref}
-            className={buttonVariants({
-              variant: isDark ? "ghost" : "secondary",
-              className: cn(
-                "h-[51px] w-full text-base font-medium",
-                isDark && "text-white hover:bg-white/10 hover:text-white",
-              ),
-            })}
-            onClick={() => setMenuOpen(false)}
-          >
-            {sessionLabel}
-          </a>
+          {signedIn ? (
+            <ProfileIconLink
+              isDark={isDark}
+              className="self-start"
+              onClick={() => setMenuOpen(false)}
+            />
+          ) : (
+            <a
+              href="/login"
+              className={buttonVariants({
+                variant: isDark ? "ghost" : "secondary",
+                className: cn(
+                  "h-[51px] w-full text-base font-medium",
+                  isDark && "text-white hover:bg-white/10 hover:text-white",
+                ),
+              })}
+              onClick={() => setMenuOpen(false)}
+            >
+              Login
+            </a>
+          )}
           <a
             href={donateNavHref}
             className={buttonVariants({

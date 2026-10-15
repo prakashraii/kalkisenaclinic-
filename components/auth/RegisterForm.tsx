@@ -34,7 +34,7 @@ export default function RegisterForm() {
         setPending(false);
         return;
       }
-      window.location.assign("/account");
+      window.location.assign("/");
     } catch {
       setError("Could not create the account. Check your connection and try again.");
       setPending(false);

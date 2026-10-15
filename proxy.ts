@@ -21,7 +21,7 @@ export async function proxy(request: NextRequest) {
 
   if (guestOnlyPaths.has(pathname) && session) {
     const url = request.nextUrl.clone();
-    url.pathname = "/account";
+    url.pathname = "/";
     url.search = "";
     return NextResponse.redirect(url);
   }
