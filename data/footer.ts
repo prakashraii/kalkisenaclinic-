@@ -10,8 +10,8 @@ export { footerQuickNavItems as footerQuickLinks } from "@/data/navigation";
 export const footerHelpHeading = "Help & Support";
 
 export const footerHelpLinks = [
-  { id: "privacy-policy", label: "Privacy Policy", href: "#" },
-  { id: "terms-conditions", label: "Terms & Conditions", href: "#" },
+  { id: "privacy-policy", label: "Privacy Policy", href: "/privacy-policy" },
+  { id: "terms-conditions", label: "Terms & Conditions", href: "/terms" },
 ] as const;
 
 export const footerContactHeading = "Contact Us";
@@ -20,6 +20,7 @@ export type FooterContactItem = {
   id: string;
   label: string;
   value: string;
+  href: string;
   icon: string;
 };
 
@@ -27,19 +28,22 @@ export const footerContactItems: FooterContactItem[] = [
   {
     id: "email",
     label: "Email",
-    value: "kalkiclinic@mail.com",
+    value: "contact@kalkiismresearch.org",
+    href: "mailto:contact@kalkiismresearch.org",
     icon: "mdi:email-outline",
   },
   {
     id: "phone",
     label: "Phone",
-    value: "+977-9876543210",
+    value: "+977 9764399409",
+    href: "tel:+9779764399409",
     icon: "mdi:phone",
   },
   {
     id: "address",
     label: "Address",
-    value: "4517 Washington Ave. Manchester, Kentucky 39495",
+    value: "Babar Mahal, Kathmandu Metropolitan City-11, Kathmandu, Nepal",
+    href: "https://www.google.com/maps/search/?api=1&query=Babar%20Mahal%2C%20Kathmandu%20Metropolitan%20City-11%2C%20Kathmandu%2C%20Nepal",
     icon: "mdi:map-marker",
   },
 ];

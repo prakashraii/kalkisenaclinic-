@@ -13,7 +13,7 @@ export const socialPlatforms: SocialPlatform[] = [
   {
     id: "instagram",
     label: "Instagram",
-    href: "#",
+    href: "https://www.instagram.com/kalkisenatimes",
     image: "/images/social-platforms/instagram.png",
     imageWidth: 80,
     imageHeight: 80,
@@ -21,7 +21,7 @@ export const socialPlatforms: SocialPlatform[] = [
   {
     id: "facebook",
     label: "Facebook",
-    href: "#",
+    href: "https://www.facebook.com/kalkisenatimes",
     image: "/images/social-platforms/facebook.png",
     imageWidth: 80,
     imageHeight: 80,
@@ -29,7 +29,7 @@ export const socialPlatforms: SocialPlatform[] = [
   {
     id: "telegram",
     label: "Telegram",
-    href: "#",
+    href: "https://t.me/kalkisenatimes",
     image: "/images/social-platforms/telegram.png",
     imageWidth: 80,
     imageHeight: 80,
@@ -37,7 +37,7 @@ export const socialPlatforms: SocialPlatform[] = [
   {
     id: "x",
     label: "X",
-    href: "#",
+    href: "https://x.com/kalkisenatimes",
     image: "/images/social-platforms/x.png",
     imageWidth: 80,
     imageHeight: 80,

@@ -39,11 +39,13 @@ export default function ContactUsSection() {
               <ContactInfoCard
                 label={contactPhone.label}
                 value={contactPhone.value}
+                href={contactPhone.href}
                 icon={contactPhone.icon}
               />
               <ContactInfoCard
                 label={contactEmail.label}
                 value={contactEmail.value}
+                href={contactEmail.href}
                 icon={contactEmail.icon}
               />
               <ContactLocationCard />

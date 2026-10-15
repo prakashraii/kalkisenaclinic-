@@ -50,7 +50,14 @@ export default function ContactLocationCard() {
 
         <div className="min-w-0 flex-1">
           <p className="text-sm text-white/70">{contactAddress.label}</p>
-          <p className="mt-1 text-base leading-normal text-white">{contactAddress.value}</p>
+          <a
+            href={contactAddress.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-1 block text-base leading-normal text-white underline-offset-2 hover:underline"
+          >
+            {contactAddress.value}
+          </a>
         </div>
       </div>
 

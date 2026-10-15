@@ -12,24 +12,27 @@ const addressItem = footerContactItems.find((item) => item.id === "address")!;
 export const contactPhone = {
   label: phoneItem.label,
   value: phoneItem.value,
+  href: phoneItem.href,
   icon: phoneItem.icon,
 };
 
 export const contactEmail = {
   label: emailItem.label,
   value: emailItem.value,
+  href: emailItem.href,
   icon: emailItem.icon,
 };
 
 export const contactAddress = {
   label: "Location",
   value: addressItem.value,
+  href: addressItem.href,
   icon: addressItem.icon,
 };
 
 export const contactLocationCoords = {
-  lat: 37.1537,
-  lng: -83.7619,
+  lat: 27.691661,
+  lng: 85.325429,
   previewZoom: 14,
   modalZoom: 16,
 } as const;
